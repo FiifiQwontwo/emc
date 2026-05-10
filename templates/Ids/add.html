@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Id | AutoMeka{% endblock %}
+
+{% block content %}
+    <style>
+
+        .page {
+            padding: 24px 32px;
+            width: 100%;
+        }
+
+
+        .page-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+
+        .am-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+
+        .am-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .am-card-header h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0;
+            color: #020617;
+        }
+
+        .am-card-body {
+            padding: 24px;
+        }
+
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+
+        .am-card-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e5e7eb;
+            background: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 500;
+        }
+
+        .btn-secondary {
+            border-radius: 10px;
+            padding: 10px 18px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 24px 0 12px;
+        }
+    </style>
+
+    <div class="page">
+
+
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'custom_user:home_url' %}">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Add ID</li>
+            </ol>
+        </nav>
+
+        <form class="form w-100" action="{% url 'id:add_id_url' %}" method="POST" enctype="multipart/form-data"
+              novalidate>
+            {% csrf_token %}
+        {%  include 'alerts.html' %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p class="mb-0">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="main-content">
+                <section class="section">
+                    <div class="section-body">
+                        <div class="row">
+
+                            <div class="am-card">
+
+                                <div class="am-card-header">
+                                    <h4>Add Id</h4>
+                                </div>
+
+                                <div class="am-card-body">
+                                    <div class="row g-3">
+
+                                        <div class="col-lg-6">
+
+                                            <div class="form-group mb-3">
+                                                <label>
+                                                  Id Name
+                                                </label>
+
+                                                <input
+                                                        name="name"
+                                                        class="form-control"
+                                                >
+                                                
+                                            </div>
+
+
+                                          
+                                           
+
+
+                                        </div>
+
+                                        <!-- Right Column -->
+                                        <div class="col-lg-6">
+                                            <div class="form-group mb-3">
+                                                <div class="section-title">Logo</div>
+
+                                                <!-- Image preview -->
+                                                <div class="mb-2">
+                                                   <div class="section-title">Design / Layout</div>
+
+                            <div class="mb-2">
+                                <img id="logoPreview"
+                                     style="display:none; max-height:120px; border-radius:8px;">
+                            </div>
+
+                                                <div class="custom-file">
+                                                    <input
+                                                            type="file"
+                                                            class="custom-file-input"
+                                                            name="pic"
+                                                            id="customFile"
+                                                            accept="image/*"
+                                                    >
+                                                    <label class="custom-file-label" for="customFile">
+                                                        Choose How the id should look
+                                                    </label>
+                                                </div>
+                                            </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="am-card-footer">
+                                <button class="btn btn-secondary" type="reset">Reset</button>
+                                <button
+                                        id="submitBtn"
+                                        type="submit"
+                                        class="btn btn-primary"
+
+                                >
+                                    Save Id
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+                
+            </div>
+        </form>
+
+    </div>
+    <script>
+    const fileInput = document.getElementById("id_pic");
+    const preview = document.getElementById("logoPreview");
+
+    if (fileInput) {
+        fileInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                preview.style.display = "block";
+                preview.src = URL.createObjectURL(file);
+            }
+        });
+    }
+</script>
+
+{% endblock %}

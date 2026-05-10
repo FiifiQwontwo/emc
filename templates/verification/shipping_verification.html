@@ -1,0 +1,164 @@
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AutoMeka Email Verification</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: #f7f9fc;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .email-wrapper {
+            padding: 50px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .email-container {
+            width: 100%;
+            max-width: 640px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            border: 1px solid #e6ebf1;
+            position: relative;
+        }
+
+        .email-container::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: url("{% static 'images/am.jpg' %}") no-repeat center/contain;
+            opacity: 0.04;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #222831, #00ADB5);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .email-header img {
+            width: 80px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .email-body {
+            padding: 40px 35px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting-text {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00ADB5, #0078AA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+        }
+
+        .intro-text {
+            font-size: 15.5px;
+            color: #404040;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .action-text {
+            font-size: 15px;
+            color: #505050;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .verify-button {
+            display: inline-block;
+            background-color: #00ADB5;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,173,181,0.2);
+        }
+    </style>
+</head>
+
+<body>
+<div class="email-wrapper">
+    <div class="email-container">
+        <div class="email-header">
+            <img src="{% static 'assets/media/logos/am.png' %}" alt="AutoMeka Logo">
+            <h1>Confirm Your AutoMeka Account</h1>
+        </div>
+
+        <div class="email-body">
+
+            <h2 class="greeting-text">
+                Hey {{ user.email }}, welcome to <span class="brand-name">AutoMeka</span> Shipping!
+            </h2>
+
+            <p class="intro-text">
+                Welcome to <strong>AutoMeka Shipping Network</strong>  Africa’s most trusted platform connecting
+                verified shipping operators with buyers, dealers, fleet owners, and service providers.
+            </p>
+
+            <p class="action-text">
+                Please click the button below to confirm your account and complete your shipping company verification.
+            </p>
+
+            <a href="http://{{ domain}}{% url 'custom_user:activate_shipping_url' uidb64=uid token=token %}"
+               class="verify-button">
+                Verify My Email
+            </a>
+
+            <div class="email-footer">
+                <p>Can’t click the button? Copy and paste this link into your browser:</p>
+                <a href="http://{{ domain}}{% url 'custom_user:activate_shipping_url' uidb64=uid token=token %}">
+                    http://{{ domain}}{% url 'custom_user:activate_shipping_url' uidb64=uid token=token %}
+                </a>
+
+                <p style="margin-top: 25px;">If you didn’t sign up your shipping company on AutoMeka, you can ignore this message.</p>
+                <footer>© {% now 'Y' %} AutoMeka. All rights reserved.</footer>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+{% endblock %}

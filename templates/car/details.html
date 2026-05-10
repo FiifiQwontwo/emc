@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ car.model }} | AutoMeka{% endblock %}
+
+{% block content %}
+
+    <style>
+
+        /* PAGE */
+        .page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        /* HERO */
+        .car-hero {
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            border-radius: 18px;
+            padding: 24px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .car-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .plate {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ACTION BUTTONS */
+        .actions a {
+            background: white;
+            color: #2563eb;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            font-size: 0.9rem;
+        }
+
+        .info-item {
+            padding: 10px;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .value {
+            font-weight: 600;
+        }
+
+        /* STATUS */
+        .status {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* TIMELINE */
+        .timeline-item {
+            border-left: 2px solid #2563eb;
+            padding-left: 12px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+    </style>
+
+    <div class="page">
+
+        <!-- HERO -->
+        <div class="car-hero">
+            <div>
+                <h2>
+                    {% if customer %}
+                        Cars for {{ customer.user.get_full_name }}
+                    {% else %}
+                         {% if user.is_staff %}
+                    <a href="{% url 'car:customer_cars' car.customer.slug %}">
+                        <div class="car-title">{{ car.customer.get_full_name }}'s Car</div>
+                    </a>
+
+                {% endif %}
+                    {% endif %}
+                </h2>
+               
+                <div class="car-title">{{ car.model }}</div>
+                <div class="car-title">{{ car.license_plate }}</div>
+            </div>
+
+            <div class="actions">
+                <a href="#">Request Service</a>
+                <a href="{% url 'car:car_update_url' car.slug %}">Edit</a>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <!-- LEFT -->
+            <div>
+
+                <!-- VEHICLE INFO -->
+                <div class="card mb-3">
+                    <h5>Vehicle Information</h5>
+
+                    <div class="info-grid mt-3">
+
+                        <div class="info-item">
+                            <div class="label">Model Year</div>
+                            <div class="value">{{ car.model_year }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="label">Fuel Type</div>
+                            <div class="value">{{ car.fueltype }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="label">Engine Size</div>
+                            <div class="value">{{ car.engine_size }}L</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="label">Color</div>
+                            <div class="value">{{ car.color }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="label">VIN</div>
+                            <div class="value">{{ car.vin|default:"—" }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="label">Condition</div>
+                            <div class="value">{{ car.condition }}</div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- ACTIVITY -->
+                <!-- ACTIVITY -->
+                <div class="card">
+                    <h5>Activity Timeline</h5>
+
+                    <div class="mt-3">
+                        {% if activity_logs %}
+                            {% for log in activity_logs %}
+                                <div class="timeline-item">
+                                    {% if log.action == "create" %}🚗
+                                    {% elif log.action == "update" %}✏️
+                                    {% elif log.action == "delete" %}❌
+                                    {% elif log.action == "login" %}🔑
+                                    {% elif log.action == "logout" %}🚪
+                                    {% else %}📝{% endif %}
+
+                                    {{ log.description }}
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ log.created_at|date:"M d, Y H:i" }}
+                                        {% if log.user %} by
+                                            {{ log.user.get_full_name|default:log.user.email }}{% endif %}
+                                    </small>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty">
+                                No activity recorded for this vehicle.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div>
+
+                <!-- STATUS -->
+                <div class="card mb-3">
+                    <h6>Status</h6>
+                    <div class="status mt-2">Active</div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="card mb-3">
+                    <h6>Quick Actions</h6>
+
+                    <div class="d-flex flex-column gap-2 mt-3">
+                        <a href="#" class="btn btn-light">Request Service</a>
+                        <a href="#" class="btn btn-light">Upload Document</a>
+                        <a href="#" class="btn btn-light">Buy Insurance</a>
+                    </div>
+                </div>
+
+                <!-- DOCUMENTS -->
+                <div class="card">
+                    <h6>Documents</h6>
+
+                    <div class="empty">
+                        No documents uploaded
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

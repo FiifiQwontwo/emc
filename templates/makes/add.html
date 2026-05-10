@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Car Make | AutoMeka{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8fafc;
+    }
+
+    .make-wrapper {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .make-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .make-header h2 {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .make-header p {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    .make-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        padding: 40px;
+    }
+
+    .section-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Modern toggle style */
+    .toggle-group label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: #334155;
+    }
+
+    .toggle-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #2563eb;
+    }
+
+    /* Logo upload */
+    .logo-upload {
+        border: 2px dashed #cbd5e1;
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+        background: #f8fafc;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .logo-upload:hover {
+        border-color: #2563eb;
+        background: #eef2ff;
+    }
+
+    .logo-upload img {
+        max-height: 120px;
+        margin-top: 15px;
+        display: none;
+        border-radius: 10px;
+    }
+
+    .make-footer {
+        margin-top: 35px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn-primary {
+        background: #2563eb;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #1d4ed8;
+    }
+
+    .btn-secondary {
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .make-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="make-wrapper">
+
+    <div class="make-header">
+        <h2>Add Vehicle Manufacturer</h2>
+        <p>Create a new car, truck, bike, or equipment brand</p>
+    </div>
+
+    <div class="make-card">
+
+        <form action="{% url 'make:add_make_url' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% include 'alerts.html' %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p class="mb-0">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row">
+
+                <!-- LEFT -->
+                <div class="col-md-6">
+
+                    <div class="section-title">Basic Information</div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Manufacturer Name *</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="e.g. Nissan"
+                               required>
+                    </div>
+
+                    <div class="section-title mt-4">Vehicle Type</div>
+
+                    <div class="toggle-group">
+                        <label>
+                            <input type="checkbox" name="is_car" checked>
+                            Car Manufacturer
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="is_motor">
+                            Motorbike Manufacturer
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="is_truck">
+                            Truck Manufacturer
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="is_bus">
+                            Bus Manufacturer
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="is_tractor">
+                            Tractor Manufacturer
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-md-6">
+
+                    <div class="section-title">Brand Logo</div>
+
+                    <div class="logo-upload">
+                        <input type="file"
+                               name="logo"
+                               id="logoInput"
+                               accept="image/*"
+                               style="display:none">
+
+                        <label for="logoInput" style="cursor:pointer;">
+                            Click to upload logo
+                            <div class="text-muted small mt-2">
+                                PNG, JPG or SVG recommended
+                            </div>
+                        </label>
+
+                        <img id="logoPreview" alt="Logo Preview">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="make-footer">
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button type="submit" class="btn btn-primary">
+                    Save Manufacturer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const input = document.getElementById("logoInput");
+    const preview = document.getElementById("logoPreview");
+
+    input.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) {
+            preview.style.display = "none";
+            preview.src = "";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+});
+</script>

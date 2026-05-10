@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Auto Meka{% endblock %}</title>
+
+    <link rel="shortcut icon" href="{% static 'assets/media/logos/logo2.png' %}">
+    <link href="{% static 'assets/plugins/global/plugins.bundle.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/css/style.bundle.css' %}" rel="stylesheet">
+   <link rel="stylesheet"  href= "{%  static 'assets/bundles/select2/dist/css/select2.min.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/bundles/jquery-selectric/selectric.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/bundles/datatables/datatables.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'assets/bundles/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --sidebar-width: 275px;
+            --header-height: 70px;
+            --footer-height: 56px;
+        }
+
+        /* ---------- RESET ---------- */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            overflow: hidden;
+            background: #f9fafb;
+        }
+
+        /* ---------- HEADER ---------- */
+        #kt_app_header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            z-index: 1100;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        #kt_app_sidebar {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--header-height));
+            overflow-y: auto;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            z-index: 1000;
+        }
+
+        body {
+            font-family: 'Raleway', -apple-system, BlinkMacSystemFont,
+            'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+            'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* ---------- CONTENT WRAPPER ---------- */
+        .app-wrapper {
+            position: fixed;
+            top: var(--header-height);
+            left: var(--sidebar-width);
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- MAIN CONTENT ---------- */
+        #kt_app_main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px; /* 🔥 IMPORTANT: tighter horizontal padding */
+        }
+
+        /* ---------- FOOTER ---------- */
+        #kt_app_footer {
+            height: var(--footer-height);
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+
+        @media (max-width: 991px) {
+            #kt_app_sidebar {
+                left: -100%;
+            }
+
+            #kt_app_sidebar.active {
+                left: 0;
+            }
+
+            .app-wrapper {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include "header.html" %}
+{% include "sidebar.html" %}
+
+<div class="app-wrapper">
+
+    <main id="kt_app_main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer id="kt_app_footer">
+        <div class="container-fluid text-center">
+            © {% now "Y" %} AutoMeka by QuestBIt. All rights reserved.
+        </div>
+    </footer>
+
+</div>
+
+<script src="{% static 'assets/plugins/global/plugins.bundle.js' %}"></script>
+<script src="{% static 'assets/js/scripts.bundle.js' %}"></script>
+ <script src="{% static 'assets/bundles/datatables/datatables.min.js' %}"></script>
+  <script src="{% static 'assets/bundles/datatables/DataTables-1.10.16/js/dataTables.bootstrap4.min.js' %}"></script>
+  <script src="{%  static 'assets/bundles/jquery-ui/jquery-ui.min.js' %}"></script>
+  <script src="{%  static 'assets/js/page/datatables.js' %}"></script>
+<script src="{% static 'assets/bundles/select2/dist/js/select2.full.min.js' %}"></script>
+  <script src="{%  static 'assets/bundles/jquery-selectric/jquery.selectric.min.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+{% extends 'abase.html' %}
+{% load static %}
+{% block title %}AutoMeka | Staff Signup{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+     body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f3f4f6;
+    }
+
+    .auth-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #f9fafb;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 6px 18px rgba(10, 25, 47, 0.1);
+        transition: all 0.3s ease;
+        animation: fadeInUp 1s ease forwards;
+    }
+
+    .form-card:hover {
+        box-shadow: 0 8px 22px rgba(10, 25, 47, 0.2);
+    }
+
+    .form-title {
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: #0A192F;
+    }
+
+    .desc {
+        color: #6b7280;
+        font-size: 0.95rem;
+    }
+
+    .password-wrapper {
+        position: relative;
+    }
+
+    .password-wrapper .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 18px;
+        color: #9ca3af;
+        transition: color 0.2s ease;
+    }
+
+    .password-wrapper .toggle-password:hover {
+        color: #E63946;
+    }
+
+    .form-control {
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 0.95rem;
+        color: #111827;
+        background-color: #f9fafb;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #E63946;
+        box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+        outline: none;
+    }
+
+    .submit-btn {
+        background: linear-gradient(90deg, #0A192F, #E63946);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 12px;
+        transition: background 0.4s ease, transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(90deg, #0c2545, #d82d3c);
+    }
+
+    .terms a {
+        color: #E63946;
+        font-weight: 600;
+    }
+
+    .auth-bg {
+        background-image: url('{% static "assets/media/misc/auth-bg.png" %}');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+
+    .auth-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 25, 47, 0.7);
+    }
+
+    .auth-bg .content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #ffffff;
+    }
+
+    .auth-bg h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .auth-bg p {
+        font-size: 1rem;
+        opacity: 0.85;
+    }
+
+    /* --- Logo + Fade-In --- */
+    .brand-logo img {
+        height: 130px;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .brand-logo img:hover {
+        transform: scale(1.05);
+        opacity: 0.95;
+    }
+
+    .fade-in {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="d-flex flex-column flex-root" id="kt_app_root">
+    <div class="d-flex flex-column flex-lg-row flex-column-fluid">
+        <div class="d-flex flex-column flex-lg-row-fluid w-lg-50 p-10 order-2 order-lg-1 auth-container">
+            <div class="d-flex flex-center flex-column flex-lg-row-fluid">
+                <div class="form-card w-lg-500px p-10">
+                    <div class="text-center mb-8 fade-in">
+                        <a href="#" class="brand-logo d-inline-block mb-1">
+                            <img src="{% static 'assets/media/logos/am.jpg' %}" class="h-130px" alt="AutoMeka Logo" />
+                        </a>
+                        <h1 class="form-title mt-2 mb-1">Staff Sign Up</h1>
+                        <p class="desc mb-3">{% include "alerts.html" %}</p>
+                    </div>
+
+                    <form class="form w-100" action="{% url 'custom_user:staff_registration_url' %}" method="POST" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="fv-row mb-6">
+                            <input type="text" name="full_name" placeholder="Enter Full Name" required class="form-control" />
+                        </div>
+
+                        <div class="fv-row mb-6">
+                            <input type="email" name="email" placeholder="Email Address" autocomplete="off" class="form-control" />
+                        </div>
+
+                        <div class="fv-row mb-6 password-wrapper">
+                            <input id="password1" class="form-control" type="password" placeholder="Password" name="password1" />
+                            <span class="toggle-password" onclick="togglePassword('password1', this)">👁️</span>
+                        </div>
+
+                        <div class="fv-row mb-6 password-wrapper">
+                            <input id="password2" class="form-control" type="password" placeholder="Confirm Password" name="password2" />
+                            <span class="toggle-password" onclick="togglePassword('password2', this)">👁️</span>
+                        </div>
+
+                        <div class="fv-row mb-6 terms">
+                            <label class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="toc" value="1" required />
+                                <span class="form-check-label text-gray-700">I agree to the 
+                                <a href="#">Terms and Conditions</a></span>
+                            </label>
+                        </div>
+
+                        <div class="d-grid mb-6">
+                            <button type="submit" class="btn submit-btn py-3">Create Account</button>
+                        </div>
+
+                        <div class="text-center text-gray-500 fw-semibold fs-6">
+                            Already have an account?
+                            <a href="{% url 'custom_user:login_url' %}" class="link-primary fw-semibold" style="color: #E63946;">Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-lg-row-fluid w-lg-50 auth-bg order-1 order-lg-2">
+            <div class="content d-flex flex-column justify-content-center align-items-center px-10">
+                <h1>Fast, Efficient & Connected</h1>
+                <p>
+                    Experience the future of automotive management.<br>
+                    Streamline staff operations with AutoMeka — built for speed and precision.
+                </p>
+                <h1>AutoMeka – Powering Africa’s Vehicle Economy.</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  function togglePassword(inputId, element) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+      input.type = "text";
+      element.textContent = "🙈";
+      element.style.color = "#E63946";
+    } else {
+      input.type = "password";
+      element.textContent = "👁️";
+      element.style.color = "#9ca3af";
+    }
+  }
+</script>
+{% endblock %}

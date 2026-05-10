@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Your Cars | AutoMeka{% endblock %}
+
+{% block content %}
+
+<style>
+/* ---------- PAGE ---------- */
+.page {
+    padding: 24px 32px;
+    max-width: 1400px;
+}
+
+/* ---------- HEADER ---------- */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ---------- KPI CARDS ---------- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kpi-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kpi-title {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* ---------- FILTER BAR ---------- */
+.filter-bar {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: white;
+    font-size: 0.85rem;
+}
+
+/* ---------- GRID ---------- */
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+/* ---------- CARD ---------- */
+.car-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    transition: all .25s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.car-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.car-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.badge {
+    background: #eef2ff;
+    color: #2563eb;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+}
+
+/* ---------- INFO ---------- */
+.car-info {
+    font-size: 0.85rem;
+    color: #64748b;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.car-info span {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+/* ---------- FOOTER ---------- */
+.car-footer {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.plate {
+    font-weight: 600;
+}
+
+.btn-detail {
+    background: #2563eb;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+/* ---------- EMPTY STATE ---------- */
+.empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+</style>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        {%  include 'alerts.html' %}
+        <div>
+            <div class="page-title">Your Cars 🚗</div>
+            <small class="text-muted">Manage and track all your vehicles</small>
+        </div>
+
+        <a href="{% url 'car:add_car_url' %}" class="btn-primary">
+            + Add Car
+        </a>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-title">Total Cars</div>
+                <div class="kpi-value">{{ cars|length }}</div>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-title">Fuel Types</div>
+                <div class="kpi-value">Mixed</div>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div>
+                <div class="kpi-title">Active Vehicles</div>
+                <div class="kpi-value">{{ cars|length }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <input type="text" placeholder="Search by plate or model...">
+        <select>
+            <option>All Fuel Types</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Electric</option>
+        </select>
+        <button class="btn-primary">Filter</button>
+    </div>
+
+    <!-- LIST -->
+    {% if cars %}
+    <div class="car-grid">
+
+        {% for car in cars %}
+        <div class="car-card">
+
+            <div class="car-header">
+                <div class="car-title">{{ car.model }}</div>
+                <div class="badge">{{ car.model_year }}</div>
+            </div>
+
+            <div class="car-info">
+                <div>Fuel: <span>{{ car.fueltype }}</span></div>
+                <div>Engine: <span>{{ car.engine_size }}L</span></div>
+                <div>Color: <span>{{ car.color }}</span></div>
+                <div>Slug: <span>{{ car.slug }}</span></div>
+            </div>
+
+            <div class="car-footer">
+                <div class="plate">{{ car.license_plate }}</div>
+                <div class="plate">{{ customer.user.get_full_name}}</div>
+                
+                <a href="{% url 'car:car_details_url' car.slug %}" class="btn-detail">View</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="empty">
+        <h5>No Cars Yet 🚗</h5>
+        <p>Add your first vehicle to get started</p>
+        <a href="{% url 'car:add_car_url' %}" class="btn-primary">Add Car</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

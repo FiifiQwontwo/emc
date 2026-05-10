@@ -1,0 +1,362 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Add Car | AutoMeka{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8fafc;
+    }
+
+    .car-wrapper {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .car-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .car-header h2 {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .car-header p {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    .car-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        padding: 40px;
+    }
+
+    .section-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control, select {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .form-control:focus, select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .car-footer {
+        margin-top: 35px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn-primary {
+        background: #2563eb;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #1d4ed8;
+    }
+
+    .btn-secondary {
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .car-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="car-wrapper">
+
+    <div class="car-header">
+        <h2>Add Vehicle</h2>
+        <p>Register your car to manage services and parts easily</p>
+    </div>
+
+    <div class="car-card">
+
+        <form id="vehicleForm"
+              action="{% url 'car:add_car_url' %}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+            {% include 'alerts.html' %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p class="mb-0">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row">
+
+                <!-- LEFT -->
+                <div class="col-md-6">
+
+                    <div class="section-title">Vehicle Details</div>
+
+                    <!-- Model -->
+                    <div class="mb-4">
+                        <label class="form-label">Model *</label>
+                        <select name="model" required>
+                            <option value="">Select Car Model</option>
+                            {% for choice in form.model.field.choices %}
+                                <option value="{{ choice.0 }}" {% if form.model.value == choice.0 %}selected{% endif %}>
+                                    {{ choice.1 }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.model.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.model.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- VIN -->
+                    <div class="mb-4">
+                        <label class="form-label">Chassis Number (VIN)</label>
+                        <input type="text"
+                               id="vin"
+                               name="vin"
+                               class="form-control"
+                               placeholder="17-character VIN"
+                               value="{{ form.vin.value|default_if_none:'' }}"
+                               minlength="17"
+                               maxlength="17"
+                               pattern="[A-HJ-NPR-Z0-9]{17}">
+                        <small id="vinHelp" class="text-muted">
+                            VIN must be 17 characters. Letters I, O, Q are not allowed.
+                        </small>
+                        {% if form.vin.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.vin.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Fuel Type -->
+                    <div class="mb-4">
+                        <label class="form-label">Fuel Type</label>
+                        {{ form.fueltype }}
+                        {% if form.fueltype.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.fueltype.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Color -->
+                    <div class="mb-4">
+                        <label class="form-label">Color</label>
+                        <input type="text"
+                               name="color"
+                               class="form-control"
+                               value="{{ form.color.value|default_if_none:'' }}">
+                        {% if form.color.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.color.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-md-6">
+
+                    <div class="section-title">Registration Info</div>
+
+                    <!-- Model Year -->
+                    <div class="mb-4">
+                        <label class="form-label">Model Year</label>
+                        <input type="text"
+                               name="model_year"
+                               class="form-control"
+                               placeholder="e.g. 2022"
+                               value="{{ form.model_year.value|default_if_none:'' }}">
+                        {% if form.model_year.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.model_year.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Plate Number -->
+                    <div class="mb-4">
+                        <label class="form-label">Plate Number *</label>
+                        <input type="text"
+                               id="license_plate"
+                               name="license_plate"
+                               class="form-control"
+                               placeholder="GR-1234-22"
+                               value="{{ form.license_plate.value|default_if_none:'' }}"
+                               required
+                               minlength="3"
+                               maxlength="20"
+                               pattern="[A-Za-z0-9\- ]{3,20}">
+                        <small id="plateHelp" class="text-muted">
+                            Letters, numbers, spaces, and hyphens only
+                        </small>
+                        {% if form.license_plate.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.license_plate.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Engine Size -->
+                    <div class="mb-4">
+                        <label class="form-label">Engine Size</label>
+                        <input type="text"
+                               name="engine_size"
+                               class="form-control"
+                               placeholder="e.g. 2.0"
+                               value="{{ form.engine_size.value|default_if_none:'' }}">
+                        {% if form.engine_size.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.engine_size.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="mb-4">
+                        <label class="form-label">Condition</label>
+                        {{ form.condition }}
+                        {% if form.condition.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.condition.errors %}
+                                    <small>{{ error }}</small><br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="car-footer">
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button id="submitBtn" type="submit" class="btn btn-primary">
+                    Save Vehicle
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const plateInput = document.getElementById("license_plate");
+    const plateHelp = document.getElementById("plateHelp");
+    const vinInput = document.getElementById("vin");
+    const vinHelp = document.getElementById("vinHelp");
+    const submitBtn = document.getElementById("submitBtn");
+    const form = document.getElementById("vehicleForm");
+
+    let plateExists = false;
+
+    // Auto uppercase plate
+    plateInput.addEventListener("input", function () {
+        this.value = this.value.toUpperCase();
+    });
+
+    // Debounced plate check
+    let debounceTimer;
+    plateInput.addEventListener("keyup", function () {
+        clearTimeout(debounceTimer);
+
+        const plate = plateInput.value.trim();
+        if (!plateInput.checkValidity()) return;
+
+        debounceTimer = setTimeout(() => {
+            fetch(`/vehicles/check-plate/?plate_number=${encodeURIComponent(plate)}`)
+                .then(res => res.json())
+                .then(data => {
+                    plateExists = data.exists;
+
+                    if (plateExists) {
+                        plateHelp.textContent = "This plate number already exists.";
+                        plateHelp.className = "text-danger";
+                        submitBtn.disabled = true;
+                    } else {
+                        plateHelp.textContent = "Plate number is available.";
+                        plateHelp.className = "text-success";
+                        submitBtn.disabled = false;
+                    }
+                });
+        }, 500);
+    });
+
+    // VIN validation
+    vinInput.addEventListener("input", function () {
+        this.value = this.value.toUpperCase().replace(/[IOQ]/g, "");
+
+        if (this.value.length !== 17) {
+            vinHelp.textContent = "VIN must be exactly 17 characters.";
+            vinHelp.className = "text-danger";
+            submitBtn.disabled = true;
+        } else {
+            vinHelp.textContent = "Valid VIN.";
+            vinHelp.className = "text-success";
+            submitBtn.disabled = false;
+        }
+    });
+
+});
+</script>

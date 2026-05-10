@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard | AutoMeka{% endblock %}
+
+{% block content %}
+<style>
+
+    .page {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    /* HERO HEADER */
+    .hero {
+        background: linear-gradient(135deg, #2563eb, #1e293b);
+        border-radius: 20px;
+        padding: 32px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .hero h2 {
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .hero p {
+        opacity: 0.8;
+        font-size: 0.9rem;
+    }
+
+    /* KPI CARDS */
+    .kpi-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1px solid #e5e7eb;
+        transition: all 0.25s ease;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .kpi-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+    }
+
+    .bg-primary-soft { background: #e0edff; color: #2563eb; }
+    .bg-success-soft { background: #dcfce7; color: #15803d; }
+    .bg-warning-soft { background: #ffedd5; color: #c2410c; }
+    .bg-danger-soft { background: #fee2e2; color: #b91c1c; }
+
+    .kpi-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .kpi-label {
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+
+    /* QUICK ACTIONS */
+    .quick-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+
+    .quick-btn {
+        background: white;
+        border: 1px solid #e5e7eb;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        transition: 0.2s;
+        text-decoration: none;
+        color: #0f172a;
+    }
+
+    .quick-btn:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    /* TABLE CARD */
+    .card {
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #f8fafc;
+        font-weight: 600;
+    }
+
+    .table th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #64748b;
+    }
+
+    .table td {
+        font-size: 0.9rem;
+        vertical-align: middle;
+    }
+
+    .badge-soft {
+        background: #e0edff;
+        color: #2563eb;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+    }
+
+</style>
+
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h2>Welcome back 👋</h2>
+        <p>Manage your vehicles, services, and documents all in one place.</p>
+
+        <div class="quick-actions">
+            <a href="{% url 'car:add_car_url' %}" class="quick-btn">+ Add Car</a>
+            <a href="#" class="quick-btn">Request Service</a>
+            <a href="#" class="quick-btn">Upload Document</a>
+        </div>
+    </div>
+
+    {% include "alerts.html" %}
+
+    <!-- KPI -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon bg-primary-soft">🚗</div>
+                <div>
+                    <div class="kpi-value">{{ total_cars }}</div>
+                    <div class="kpi-label">Total Cars</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon bg-success-soft">🛠️</div>
+                <div>
+                    <div class="kpi-value">0</div>
+                    <div class="kpi-label">Services</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon bg-warning-soft">📦</div>
+                <div>
+                    <div class="kpi-value">0</div>
+                    <div class="kpi-label">Orders</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-icon bg-danger-soft">📄</div>
+                <div>
+                    <div class="kpi-value">0</div>
+                    <div class="kpi-label">Documents</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="card">
+        <div class="card-header">
+            Recent Activity
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Vehicle</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for car in cars %}
+                <tr>
+                    <td class="ps-4">
+                        {{ car.model }} ({{ car.license_plate }})
+                    </td>
+                    <td>Added Vehicle</td>
+                    <td>{{ car.created_at|date:"M d, Y" }}</td>
+                    <td><span class="badge-soft">Active</span></td>
+                </tr>
+                {% empty %}
+                <tr>    
+                    <td colspan="4" class="text-center text-muted py-5">
+                        No activity yet 🚀
+                    </td>
+                </tr>
+                {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

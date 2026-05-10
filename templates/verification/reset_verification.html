@@ -1,0 +1,179 @@
+{% autoescape off %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Password Reset | AutoMeka</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f3f4f6, #e0e7ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            padding: 24px;
+        }
+
+        .email-container {
+            max-width: 600px;
+            background-color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .email-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .email-header {
+            background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .email-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .email-header::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background-color: #60a5fa;
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .email-body {
+            padding: 35px 30px;
+            text-align: center;
+        }
+
+        .email-body p {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .verify-button {
+            display: inline-block;
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .verify-button:hover {
+            background: linear-gradient(to right, #1e40af, #1e3a8a);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5);
+        }
+
+        .email-footer {
+            background-color: #f9fafb;
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .email-footer p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .email-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .email-footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .email-body {
+                padding: 25px 20px;
+            }
+
+            .verify-button {
+                width: 100%;
+                padding: 16px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+    <div class="email-container">
+        <div class="email-header">
+            <h1>AutoMeka</h1>
+        </div>
+
+        <div class="email-body">
+            <p>Hi {{ user.email }},</p>
+            <p>We received a request to reset your password. Click below to proceed:</p>
+
+            <a href="http://{{ domain }}{% url 'custom_user:reset_password_validate_url' uidb64=uid token=token %}" 
+               class="verify-button">
+                Reset Password
+            </a>
+
+            <p>If you didn’t request this, please ignore this email.</p>
+        </div>
+
+        <div class="email-footer">
+            <p>If the button doesn’t work, use this link:</p>
+            <a href="http://{{ domain }}{% url 'custom_user:reset_password_validate_url' uidb64=uid token=token %}">
+                http://{{ domain }}{% url 'custom_user:reset_password_validate_url' uidb64=uid token=token %}
+            </a>
+
+            <footer>
+                <p>© {% now 'Y' %} AutoMeka. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}
+{% endautoescape %}

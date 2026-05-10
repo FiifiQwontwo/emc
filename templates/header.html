@@ -1,0 +1,175 @@
+{% load static %}
+
+
+<header id="kt_app_header" class="app-header automeka-header">
+    <div class="app-container container-fluid d-flex align-items-center justify-content-between">
+
+        <div class="d-flex align-items-center gap-4">
+            <button id="kt_app_sidebar_mobile_toggle"
+                    class="btn btn-icon btn-sm d-lg-none text-white">
+                <i class="ki-outline ki-menu fs-2"></i>
+            </button>
+
+            <a href="{% url 'custom_user:home_url' %}" class="d-flex align-items-center gap-2">
+                <img src="{% static 'assets/media/logos/am.png' %}" alt="AutoMeka" height="90">
+            </a>
+        </div>
+
+      
+
+        <!-- Right: Actions -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Notifications -->
+            <div class="dropdown">
+    <button class="btn btn-icon automeka-icon-btn"
+            id="notificationDropdown"
+            data-bs-toggle="dropdown">
+        <i class="ki-outline ki-notification-bing fs-2"></i>
+
+        {% if notification_count > 0 %}
+            <span class="notification-dot"></span>
+        {% endif %}
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-end automeka-dropdown p-3" style="width: 300px;">
+        <h6 class="fw-bold mb-2">Notifications</h6>
+
+        {% if notifications %}
+            <div class="notification-list">
+
+                {% for note in notifications %}
+                    <a href="{% url 'notifications:mark_notification_read' note.id %}"
+                       class="dropdown-item d-flex flex-column mb-2">
+
+                        <span class="fw-semibold">{{ note.message }}</span>
+                        <small class="text-muted">{{ note.created_at|timesince }} ago</small>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="text-muted small">No new notifications</div>
+        {% endif %}
+    </div>
+</div>
+
+            <!-- User Menu -->
+            <div class="dropdown">
+                <a href="#"
+                   class="d-flex align-items-center gap-2 automeka-user-toggle"
+                   data-bs-toggle="dropdown">
+
+                    <div class="symbol symbol-36px">
+                        <img src="{% static 'assets/media/avatars/300-2.jpg' %}" alt="user">
+                    </div>
+
+                    <div class="d-none d-md-flex flex-column lh-1">
+                        <span class="text-muted fs-8">{{ request.user.email }}</span>
+                    </div>
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end automeka-dropdown shadow">
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="ki-outline ki-user fs-5 me-2"></i> Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="ki-outline ki-setting-2 fs-5 me-2"></i> Settings
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-danger"
+                           href="{% url 'custom_user:logout_url' %}">
+                            <i class="ki-outline ki-exit-left fs-5 me-2"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</header>
+<style>
+:root {
+    --am-bg: #e5e7eb;
+    --am-bg-soft: #e5e7eb;
+    --am-accent: #0ea5e9;
+    --am-text: #ffffff;
+    --am-muted: #9ca3af;
+}
+
+/* Header */
+.automeka-header {
+    background: linear-gradient(90deg, var(--am-bg), var(--am-bg-soft));
+    height: 70px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+}
+
+/* Page title */
+.automeka-page-title {
+    color: var(--am-text);
+}
+
+/* Icon buttons */
+.automeka-icon-btn {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    color: var(--am-text);
+    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    transition: all .25s ease;
+}
+
+.automeka-icon-btn:hover {
+    background: rgba(14,165,233,0.15);
+    color: var(--am-accent);
+}
+
+/* Notification dot */
+.notification-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background: var(--am-accent);
+    border-radius: 50%;
+}
+
+/* User toggle */
+.automeka-user-toggle {
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: background .25s ease;
+}
+
+.automeka-user-toggle:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Dropdowns */
+.automeka-dropdown {
+    background: #020617;
+    color: var(--am-text);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+}
+
+.automeka-dropdown .dropdown-item {
+    color: var(--am-text);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.automeka-dropdown .dropdown-item:hover {
+    background: rgba(14,165,233,0.15);
+    color: var(--am-accent);
+}
+</style>

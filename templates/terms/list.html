@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}All Terms | AutoMeka{% endblock %}
+{% block content %}
+    <style>
+        /* ---------- PAGE ---------- */
+        .page {
+            max-width: 1400px;
+        }
+
+        /* ---------- HEADER ---------- */
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* ---------- KPI CARDS ---------- */
+        .kpi-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e5e7eb;
+            transition: box-shadow .2s ease, transform .2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .06);
+        }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .bg-primary-soft {
+            background: #e0edff;
+            color: #2563eb;
+        }
+
+        .bg-success-soft {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .bg-warning-soft {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .bg-danger-soft {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .kpi-label {
+            font-size: .85rem;
+            color: #64748b;
+        }
+
+        /* ---------- TABLE ---------- */
+        .card-flush {
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+    <div class="page">
+{% include 'alerts.html' %}
+        <!-- PAGE HEADER -->
+        <div class="page-header mb-6">
+            <div class="d-flex flex-column gap-1">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'custom_user:home_url' %}">Home</a>
+                        </li>
+                        
+						<li class="breadcrumb-item text-muted">You're Here</li>
+                        
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="main-content">
+        <section class="section">
+          <div class="section-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h4>Terms & Conditions</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-striped" id="table-1">
+                        <thead>
+                          <tr>
+                            <th class="text-center">
+                              #
+                            </th>
+                            <th>Title</th>
+                            <th>Date Added</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                             {% for dis in dis %}
+                          <tr>
+                            <td>
+                              {{ dis.id }}
+                            </td>
+                            <td>{{ dis.title}}</td>
+                            <td> {{ dis.created_at |date:"M d, Y"}}
+                            </td>
+                           
+                            <td><a href="#" class="btn btn-primary">Detail</a></td>
+                          </tr>
+                          
+                        {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+
+{% endblock %}
+
+

@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Service Offerings | AutoMeka{% endblock %}
+
+{% block content %}
+
+<style>
+.page {
+    padding: 24px 32px;
+    max-width: 1400px;
+}
+
+/* HEADER */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* KPI */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kpi-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+}
+
+.kpi-title {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* FILTER BAR */
+.filter-bar {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: white;
+    font-size: 0.85rem;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+/* CARD */
+.card-item {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    transition: all .25s ease;
+}
+
+.card-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+}
+
+.badge-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* INFO */
+.card-info {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.card-info span {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+/* FOOTER */
+.card-footer {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.actions a {
+    font-size: 0.8rem;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+.edit { color: #2563eb; }
+.delete { color: #dc2626; }
+
+/* EMPTY */
+.empty {
+    text-align: center;
+    padding: 60px;
+    color: #94a3b8;
+}
+</style>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        {% include 'alerts.html' %}
+        <div>
+            <div class="page-title">Service Offerings ⚙️</div>
+            <small class="text-muted">Manage your services and pricing</small>
+        </div>
+
+        <a href="#" class="btn-primary">
+            + Add Service
+        </a>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Total Offerings</div>
+            <div class="kpi-value">{{ offerings.paginator.count }}</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-title">Active</div>
+            <div class="kpi-value">
+                {{ offerings|length }}
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-title">Services</div>
+            <div class="kpi-value">—</div>
+        </div>
+    </div>
+
+    <!-- FILTER -->
+    <form method="GET" class="filter-bar">
+        <input type="text" name="search" placeholder="Search service or provider..." value="{{ search_query }}">
+        
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+
+        <button class="btn-primary">Apply</button>
+    </form>
+
+    <!-- GRID -->
+    {% if offerings %}
+    <div class="grid">
+
+        {% for item in offerings %}
+        <div class="card-item">
+
+            <div class="card-header">
+                <div class="card-title">{{ item.service.name }}</div>
+                <div class="badge {% if item.is_active %}badge-active{% else %}badge-inactive{% endif %}">
+                    {% if item.is_active %}Active{% else %}Inactive{% endif %}
+                </div>
+            </div>
+
+            <div class="card-info">
+                Provider: <span>{{ item.provider.name }}</span><br>
+                Price: <span>GHS {{ item.price }}</span>
+            </div>
+
+            <div class="card-footer">
+                <small>#{{ item.id }}</small>
+
+                <div class="actions">
+                    <a href="#" class="edit">Edit</a>
+                    <a href="#" class="delete"
+                       onclick="return confirm('Delete this service?')">Delete</a>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="mt-4 d-flex justify-content-center">
+        {% if offerings.has_previous %}
+            <a href="?page={{ offerings.previous_page_number }}&search={{ search_query }}&status={{ status }}">Prev</a>
+        {% endif %}
+
+        <span class="mx-2">{{ offerings.number }}/{{ offerings.paginator.num_pages }}</span>
+
+        {% if offerings.has_next %}
+            <a href="?page={{ offerings.next_page_number }}&search={{ search_query }}&status={{ status }}">Next</a>
+        {% endif %}
+    </div>
+
+    {% else %}
+    <div class="empty">
+        <h5>No Services Yet ⚙️</h5>
+        <p>Create your first service offering</p>
+        <a href="#" class="btn-primary">Add Service</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
